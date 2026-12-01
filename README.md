@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Product Manager — Frontend
 
-## Getting Started
+Panel administrativo construido con **Next.js 16 (App Router)**, **React 19**, **TypeScript** y **Tailwind CSS 4**.
 
-First, run the development server:
+## Estado actual
+
+La aplicación funciona con **datos temporales de demostración** aislados en `services/*/mock-*.service.ts`. No se conecta a MySQL ni inventa endpoints del backend.
+
+Cuando el backend NestJS exponga su API:
+
+1. Copia `.env.example` a `.env.local`.
+2. Define `NEXT_PUBLIC_API_URL` con la URL base real.
+3. Completa el mapa de rutas en `services/api/endpoints.ts`.
+4. La selección de servicios en `services/index.ts` cambiará automáticamente a las implementaciones `backend-*.service.ts`.
+
+> Si `NEXT_PUBLIC_API_URL` está vacía, se usa el modo demostración.
+
+## Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # servidor de desarrollo
+npm run build   # compilación de producción
+npm run lint    # ESLint
+npx tsc --noEmit # verificación de tipos
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000). Si el backend también usa el puerto 3000, ejecútalo en otro puerto o configura `NEXT_PUBLIC_API_URL` con el puerto correspondiente.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Rutas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Ruta         | Descripción                                  |
+| ------------ | -------------------------------------------- |
+| `/`          | Redirige a `/login`                          |
+| `/login`     | Inicio de sesión con validación              |
+| `/register`  | Registro con confirmación de contraseña      |
+| `/dashboard` | Indicadores del catálogo                     |
+| `/productos` | Búsqueda, filtros y CRUD visual de productos |
 
-## Learn More
+## Estructura
 
-To learn more about Next.js, take a look at the following resources:
+```txt
+app/                       Rutas App Router (grupos auth y dashboard)
+components/                UI reutilizable, providers y layout administrativo
+lib/types/                 Contratos de dominio
+lib/validation/            Validaciones de formularios
+lib/utils/                 Formato, errores y utilidades
+modules/dashboard/         Vista del panel
+modules/products/          Listado, filtros, tabla y formularios
+services/api/              Cliente HTTP centralizado, configuración y errores
+services/auth/             Servicios reales y mock de autenticación
+services/products/         Servicios reales y mock de productos
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Seguridad y sesión
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- El token se mantiene **solo en memoria** (`services/api/client.ts`).
+- No se usa `localStorage` ni `sessionStorage`.
+- No se guardan contraseñas ni claves en el frontend.
+- El cliente HTTP centralizado es el único punto que construye peticiones.
 
-## Deploy on Vercel
+## Notas
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Las validaciones y estados de carga/error están implementados en todas las pantallas.
+- Las notificaciones usan el proveedor de toast en `components/providers/toast-provider.tsx`.
+- Next.js 16 no ejecuta ESLint durante `next build`; verifica `npm run lint` por separado.
+- Las rutas de sesión y datos en cliente declaran `instant = false` para omitir la validación de navegación instantánea de Cache Components.
