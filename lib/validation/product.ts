@@ -58,5 +58,9 @@ export function validateProduct(
     errors.estado = "Selecciona un estado válido.";
   }
 
+  if (values.id_proveedor && !/^\d+$/.test(values.id_proveedor)) {
+    errors.id_proveedor = "Selecciona un proveedor válido.";
+  }
+
   return errors;
 }

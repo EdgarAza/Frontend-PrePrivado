@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Modal } from "@/components/ui/modal";
@@ -11,6 +11,7 @@ import {
   type Product,
   type ProductFormInput,
 } from "@/lib/types/product";
+import type { Supplier } from "@/lib/types/supplier";
 import {
   validateProduct,
   type ProductFieldErrors,
@@ -19,6 +20,7 @@ import {
 interface ProductFormModalProps {
   open: boolean;
   product: Product | null;
+  suppliers: Supplier[];
   submitting: boolean;
   onClose: () => void;
   onSubmit: (input: ProductFormInput) => void;
@@ -36,12 +38,16 @@ function initialValues(product: Product | null): ProductFormInput {
     precio: product ? String(product.precio) : "",
     stock: product ? String(product.stock) : "0",
     estado: product?.estado ?? "ACTIVO",
+    id_proveedor: product?.id_proveedor
+      ? String(product.id_proveedor)
+      : "",
   };
 }
 
 export function ProductFormModal({
   open,
   product,
+  suppliers,
   submitting,
   onClose,
   onSubmit,
@@ -50,6 +56,38 @@ export function ProductFormModal({
     initialValues(product),
   );
   const [errors, setErrors] = useState<ProductFieldErrors>({});
+
+  const supplierOptions = useMemo(() => {
+    const active = suppliers.filter(
+      (supplier) => supplier.estado === "ACTIVO",
+    );
+
+    const current = suppliers.find(
+      (supplier) => supplier.id_proveedor === product?.id_proveedor,
+    );
+
+    const options = active.map((supplier) => ({
+      value: String(supplier.id_proveedor),
+      label: supplier.nombre,
+    }));
+
+    if (current && current.estado !== "ACTIVO") {
+      options.push({
+        value: String(current.id_proveedor),
+        label: `${current.nombre} (INACTIVO)`,
+      });
+    }
+
+    return [{ value: "", label: "Sin proveedor" }, ...options];
+  }, [suppliers, product]);
+
+  const currentSupplierInactive =
+    product?.id_proveedor != null &&
+    suppliers.some(
+      (supplier) =>
+        supplier.id_proveedor === product.id_proveedor &&
+        supplier.estado !== "ACTIVO",
+    );
 
   const updateField = <K extends keyof ProductFormInput>(
     field: K,
@@ -68,6 +106,7 @@ export function ProductFormModal({
       precio: values.precio.trim(),
       stock: values.stock.trim(),
       estado: values.estado,
+      id_proveedor: values.id_proveedor,
     };
 
     const nextErrors = validateProduct(input);
@@ -152,6 +191,24 @@ export function ProductFormModal({
             type="number"
             value={values.stock}
           />
+        </div>
+
+        <div className="space-y-1.5">
+          <Select
+            error={errors.id_proveedor}
+            label="Proveedor"
+            onChange={(event) =>
+              updateField("id_proveedor", event.target.value)
+            }
+            options={supplierOptions}
+            value={values.id_proveedor}
+          />
+          {currentSupplierInactive ? (
+            <p className="text-xs font-medium text-amber-700">
+              El proveedor actual está inactivo; selecciona uno activo o «Sin
+              proveedor».
+            </p>
+          ) : null}
         </div>
 
         {!product ? (

@@ -12,7 +12,13 @@ export type BackendEndpoint =
   | "products.create"
   | "products.update"
   | "products.delete"
-  | "products.status";
+  | "products.status"
+  | "suppliers.list"
+  | "suppliers.get"
+  | "suppliers.create"
+  | "suppliers.update"
+  | "suppliers.delete"
+  | "suppliers.status";
 
 const configuredEndpoints: Record<BackendEndpoint, string> = {
   "auth.login": "/auth/login",
@@ -27,6 +33,12 @@ const configuredEndpoints: Record<BackendEndpoint, string> = {
   "products.update": "/productos/{id}",
   "products.delete": "/productos/{id}",
   "products.status": "/productos/{id}/estado",
+  "suppliers.list": "/proveedores",
+  "suppliers.get": "/proveedores/{id}",
+  "suppliers.create": "/proveedores",
+  "suppliers.update": "/proveedores/{id}",
+  "suppliers.delete": "/proveedores/{id}",
+  "suppliers.status": "/proveedores/{id}/estado",
 };
 
 export function getEndpoint(

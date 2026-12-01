@@ -13,8 +13,9 @@ import type {
   ProductStatus,
   UpdateProductInput,
 } from "@/lib/types/product";
+import type { Supplier } from "@/lib/types/supplier";
 import { getErrorMessage } from "@/lib/utils/error";
-import { productsService } from "@/services";
+import { productsService, suppliersService } from "@/services";
 import { ProductFiltersBar } from "./product-filters-bar";
 import { ProductFormModal } from "./product-form-modal";
 import { ProductTable } from "./product-table";
@@ -28,6 +29,7 @@ type DialogState =
 export function ProductsView() {
   const { showToast } = useToast();
   const [products, setProducts] = useState<Product[]>([]);
+  const [suppliers, setSuppliers] = useState<Supplier[]>([]);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<ProductStatus | "TODOS">(
     "TODOS",
@@ -40,8 +42,12 @@ export function ProductsView() {
 
   const fetchProducts = useCallback(async () => {
     try {
-      const data = await productsService.list();
-      setProducts(data);
+      const [productData, supplierData] = await Promise.all([
+        productsService.list(),
+        suppliersService.list(),
+      ]);
+      setProducts(productData);
+      setSuppliers(supplierData);
       setError(null);
     } catch (caught) {
       const message = getErrorMessage(
@@ -103,6 +109,9 @@ export function ProductsView() {
           descripcion: input.descripcion,
           precio: Number(input.precio),
           stock: Number(input.stock),
+          id_proveedor: input.id_proveedor
+            ? Number(input.id_proveedor)
+            : null,
         };
 
         await productsService.update(
@@ -121,6 +130,9 @@ export function ProductsView() {
           precio: Number(input.precio),
           stock: Number(input.stock),
           estado: input.estado,
+          id_proveedor: input.id_proveedor
+            ? Number(input.id_proveedor)
+            : null,
         });
         showToast({
           type: "success",
@@ -300,6 +312,7 @@ export function ProductsView() {
           open
           product={formDialog.type === "edit" ? formDialog.product : null}
           submitting={submitting}
+          suppliers={suppliers}
         />
       ) : null}
 

@@ -11,6 +11,7 @@ import {
   LogoutIcon,
   MenuIcon,
   PackageIcon,
+  TruckIcon,
   UserIcon,
 } from "@/components/ui/icons";
 import { APP_NAME, APP_SUBTITLE } from "@/lib/constants";
@@ -21,9 +22,11 @@ const navigation = [
   { href: "/dashboard", label: "Dashboard", icon: DashboardIcon },
   { href: "/usuarios", label: "Usuarios", icon: UserIcon },
   { href: "/productos", label: "Productos", icon: PackageIcon },
+  { href: "/proveedores", label: "Proveedores", icon: TruckIcon },
 ];
 
 function getPageTitle(pathname: string): string {
+  if (pathname.startsWith("/proveedores")) return "Proveedores";
   if (pathname.startsWith("/productos")) return "Productos";
   if (pathname.startsWith("/usuarios")) return "Usuarios";
   return "Dashboard";

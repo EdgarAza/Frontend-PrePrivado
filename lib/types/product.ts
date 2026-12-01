@@ -2,7 +2,7 @@ export const PRODUCT_STATUSES = ["ACTIVO", "INACTIVO"] as const;
 
 export type ProductStatus = (typeof PRODUCT_STATUSES)[number];
 
-/** Refleja la tabla `productos` de MySQL. */
+/** Refleja la tabla `productos` de MySQL, incluido su proveedor. */
 export interface Product {
   id_producto: number;
   nombre: string;
@@ -11,6 +11,8 @@ export interface Product {
   stock: number;
   fecha_creacion: string | null;
   estado: ProductStatus;
+  id_proveedor: number | null;
+  proveedor_nombre: string | null;
 }
 
 export interface CreateProductInput {
@@ -19,6 +21,7 @@ export interface CreateProductInput {
   precio: number;
   stock: number;
   estado: ProductStatus;
+  id_proveedor: number | null;
 }
 
 export interface UpdateProductInput {
@@ -26,6 +29,7 @@ export interface UpdateProductInput {
   descripcion: string;
   precio: number;
   stock: number;
+  id_proveedor: number | null;
 }
 
 /** Valores del formulario; precio y existencias se editan como texto. */
@@ -35,6 +39,7 @@ export interface ProductFormInput {
   precio: string;
   stock: string;
   estado: ProductStatus;
+  id_proveedor: string;
 }
 
 export interface ProductService {

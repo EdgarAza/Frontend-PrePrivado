@@ -45,10 +45,11 @@ export function ProductTable({
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[920px] divide-y divide-slate-200">
+      <table className="w-full min-w-[1040px] divide-y divide-slate-200">
         <thead className="bg-slate-50/70">
           <tr>
             <th className={headerClasses}>Producto</th>
+            <th className={headerClasses}>Proveedor</th>
             <th className={cn(headerClasses, "text-right")}>Precio</th>
             <th className={cn(headerClasses, "text-right")}>Existencias</th>
             <th className={headerClasses}>Estado</th>
@@ -79,6 +80,19 @@ export function ProductTable({
                       </p>
                     </div>
                   </div>
+                </td>
+                <td className="px-6 py-4">
+                  <p
+                    className={cn(
+                      "max-w-[12rem] truncate text-sm",
+                      product.proveedor_nombre
+                        ? "text-slate-700"
+                        : "text-slate-500",
+                    )}
+                    title={product.proveedor_nombre ?? "Sin proveedor"}
+                  >
+                    {product.proveedor_nombre ?? "Sin proveedor"}
+                  </p>
                 </td>
                 <td className="whitespace-nowrap px-6 py-4 text-right text-sm font-semibold text-slate-900">
                   {formatCurrency(product.precio)}

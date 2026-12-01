@@ -43,6 +43,7 @@ npx tsc --noEmit  # verificación de tipos
 | `/login`     | Inicio de sesión contra MySQL                    |
 | `/dashboard` | Indicadores de usuarios                          |
 | `/productos` | Listado y CRUD visual de productos               |
+| `/proveedores` | Listado y CRUD visual de proveedores           |
 | `/usuarios`  | Listado y CRUD visual de usuarios                |
 
 No existe registro público: los usuarios se crean desde el panel o con la consulta SQL inicial del backend.
@@ -65,6 +66,12 @@ Los precios se muestran en quetzales guatemaltecos con el formato `Q 1,250.00` (
 | Editar producto      | `PATCH /productos/:id`            |
 | Cambiar estado       | `PATCH /productos/:id/estado`     |
 | Eliminar producto    | `DELETE /productos/:id`           |
+| Listar proveedores   | `GET /proveedores`                |
+| Consultar proveedor  | `GET /proveedores/:id`            |
+| Crear proveedor      | `POST /proveedores`               |
+| Editar proveedor     | `PATCH /proveedores/:id`          |
+| Cambiar estado       | `PATCH /proveedores/:id/estado`   |
+| Eliminar proveedor   | `DELETE /proveedores/:id`         |
 
 Las rutas están centralizadas en `services/api/endpoints.ts`; las peticiones pasan por `services/api/client.ts`.
 
@@ -78,10 +85,12 @@ lib/validation/            Validaciones de formularios
 lib/utils/                 Formato, errores y utilidades
 modules/dashboard/         Vista del panel
 modules/products/          Listado, filtros, tabla y formularios de productos
+modules/suppliers/         Listado, filtros, tabla y formularios de proveedores
 modules/users/             Listado, filtros, tabla y formularios de usuarios
 services/api/              Cliente HTTP centralizado, configuración y errores
 services/auth/             Inicio de sesión contra NestJS
 services/products/         Operaciones HTTP de productos
+services/suppliers/        Operaciones HTTP de proveedores
 services/users/            Operaciones HTTP de usuarios
 ```
 
