@@ -34,13 +34,13 @@ const ToastContext = createContext<ToastContextValue | null>(null);
 const toastStyles: Record<ToastType, string> = {
   success: "border-emerald-200 bg-emerald-50 text-emerald-800",
   error: "border-red-200 bg-red-50 text-red-800",
-  info: "border-blue-200 bg-blue-50 text-blue-800",
+  info: "border-nexari-200 bg-nexari-50 text-nexari-800",
 };
 
 const toastIconStyles: Record<ToastType, string> = {
   success: "bg-emerald-600 text-white",
   error: "bg-red-600 text-white",
-  info: "bg-blue-600 text-white",
+  info: "bg-nexari-700 text-white",
 };
 
 function ToastIcon({ type }: { type: ToastType }) {

@@ -6,7 +6,7 @@ import { DashboardView } from "@/modules/dashboard/dashboard-view";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "Panel general",
+  title: "Dashboard",
   description: "Resumen de los usuarios registrados.",
 };
 

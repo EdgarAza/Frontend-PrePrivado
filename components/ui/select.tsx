@@ -39,10 +39,10 @@ export function Select({
         aria-invalid={error ? true : undefined}
         className={cn(
           "h-11 w-full cursor-pointer rounded-lg border bg-white px-3.5 text-sm text-slate-900 shadow-sm outline-none transition",
-          "focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10",
+          "focus:border-nexari-700 focus:ring-2 focus:ring-nexari-700/10",
           error
             ? "border-red-400 focus:border-red-500 focus:ring-red-500/10"
-            : "border-slate-300",
+            : "border-slate-200 hover:border-slate-300",
           className,
         )}
         id={selectId}

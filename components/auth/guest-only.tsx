@@ -16,7 +16,7 @@ export function GuestOnly({ children }: { children: ReactNode }) {
   if (user) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-500">
-        <Spinner className="h-7 w-7 text-slate-900" />
+        <Spinner className="h-7 w-7 text-nexari-800" />
       </div>
     );
   }

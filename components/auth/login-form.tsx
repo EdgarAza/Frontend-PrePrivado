@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/components/providers/auth-provider";
 import { useToast } from "@/components/providers/toast-provider";
-import { APP_NAME } from "@/lib/constants";
 import type { LoginInput } from "@/lib/types/auth";
 import { getErrorMessage } from "@/lib/utils/error";
 import { validateLogin, type FieldErrors } from "@/lib/validation/auth";
@@ -39,7 +38,7 @@ export function LoginForm() {
       showToast({
         type: "success",
         title: "Sesión iniciada",
-        description: "Bienvenido al panel administrativo.",
+        description: "Bienvenido a Nexari Lite.",
       });
     } catch (error) {
       setFormError(getErrorMessage(error));
@@ -50,15 +49,11 @@ export function LoginForm() {
 
   return (
     <div>
-      <p className="text-sm font-semibold text-indigo-600">Bienvenido de nuevo</p>
-      <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
-        Inicia sesión en {APP_NAME}
-      </h2>
-      <p className="mt-2 text-sm leading-6 text-slate-500">
-        Ingresa tus credenciales para administrar los usuarios del sistema.
-      </p>
+      <h1 className="text-lg font-semibold tracking-tight text-slate-900">
+        Iniciar sesión
+      </h1>
 
-      <form className="mt-8 space-y-5" noValidate onSubmit={handleSubmit}>
+      <form className="mt-6 space-y-4" noValidate onSubmit={handleSubmit}>
         <Input
           autoComplete="email"
           error={errors.correo}
@@ -86,7 +81,7 @@ export function LoginForm() {
         ) : null}
 
         <Button className="w-full" loading={submitting} type="submit">
-          {submitting ? "Ingresando…" : "Ingresar al panel"}
+          {submitting ? "Ingresando…" : "Iniciar sesión"}
         </Button>
       </form>
     </div>

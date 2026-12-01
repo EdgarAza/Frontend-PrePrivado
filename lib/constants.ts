@@ -1,4 +1,6 @@
-export const APP_NAME = "Product Manager";
+export const APP_NAME = "Nexari Lite";
+
+export const APP_SUBTITLE = "Panel administrativo";
 
 export const LOCALE = "es-GT";
 

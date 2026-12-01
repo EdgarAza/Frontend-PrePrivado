@@ -18,7 +18,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   if (!user) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-slate-50 text-slate-500">
-        <Spinner className="h-7 w-7 text-slate-900" />
+        <Spinner className="h-7 w-7 text-nexari-800" />
         <p className="text-sm">Verificando la sesión…</p>
       </div>
     );

@@ -196,10 +196,13 @@ export function UsersView() {
     <div className="space-y-6">
       <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-nexari-600">
+            Gestión
+          </p>
+          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-slate-900">
             Usuarios
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-600">
             Crea, edita, elimina y controla el estado de los usuarios.
           </p>
         </div>
@@ -226,7 +229,7 @@ export function UsersView() {
         </Card>
       ) : null}
 
-      <Card className="p-5">
+      <Card className="p-4 sm:p-5">
         <UserFiltersBar
           estado={statusFilter}
           onChange={(changes) => {

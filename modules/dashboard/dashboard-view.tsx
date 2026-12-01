@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   AlertIcon,
   ChevronRightIcon,
+  PackageIcon,
   RefreshIcon,
   ShieldIcon,
   TrendingUpIcon,
@@ -18,7 +19,7 @@ import { useAuth } from "@/components/providers/auth-provider";
 import { useToast } from "@/components/providers/toast-provider";
 import type { User } from "@/lib/types/user";
 import { getErrorMessage } from "@/lib/utils/error";
-import { formatDate, formatNumber } from "@/lib/utils/format";
+import { formatDate, formatNumber, getInitials } from "@/lib/utils/format";
 import { usersService } from "@/services";
 
 interface Metric {
@@ -106,28 +107,28 @@ export function DashboardView() {
       value: formatNumber(metrics.total),
       detail: `${metrics.active} activos · ${metrics.inactive} inactivos`,
       icon: UserIcon,
-      tone: "bg-indigo-50 text-indigo-600",
+      tone: "bg-nexari-50 text-nexari-700",
     },
     {
       label: "Usuarios activos",
       value: formatNumber(metrics.active),
       detail: "Pueden iniciar sesión",
       icon: ShieldIcon,
-      tone: "bg-emerald-50 text-emerald-600",
+      tone: "bg-nexari-100 text-nexari-800",
     },
     {
       label: "Usuarios inactivos",
       value: formatNumber(metrics.inactive),
       detail: "Tienen el acceso bloqueado",
       icon: AlertIcon,
-      tone: "bg-amber-50 text-amber-600",
+      tone: "bg-slate-100 text-slate-500",
     },
     {
       label: "Registrados este mes",
       value: formatNumber(metrics.thisMonth),
       detail: "Según la fecha de creación",
       icon: TrendingUpIcon,
-      tone: "bg-blue-50 text-blue-600",
+      tone: "bg-nexari-50 text-nexari-600",
     },
   ];
 
@@ -140,11 +141,11 @@ export function DashboardView() {
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
             Hola, {user?.nombre.split(" ")[0] ?? "administrador"}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-600">
             Este es el resumen de los usuarios registrados.
           </p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Button
             onClick={() => void refreshUsers()}
             type="button"
@@ -168,7 +169,11 @@ export function DashboardView() {
             <AlertIcon className="h-5 w-5 shrink-0" />
             <p>{error}</p>
           </div>
-          <Button onClick={() => void refreshUsers()} size="sm" variant="secondary">
+          <Button
+            onClick={() => void refreshUsers()}
+            size="sm"
+            variant="secondary"
+          >
             Reintentar
           </Button>
         </Card>
@@ -205,7 +210,7 @@ export function DashboardView() {
               {loading ? (
                 <div className="mt-4 h-3 w-32 animate-pulse rounded bg-slate-100" />
               ) : (
-                <p className="mt-3 text-xs text-slate-400">{metric.detail}</p>
+                <p className="mt-3 text-xs text-slate-500">{metric.detail}</p>
               )}
             </Card>
           );
@@ -214,7 +219,7 @@ export function DashboardView() {
 
       <section className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
         <Card className="overflow-hidden">
-          <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+          <div className="flex items-center justify-between border-b border-slate-200/80 px-6 py-5">
             <div>
               <h2 className="text-base font-semibold text-slate-900">
                 Usuarios recientes
@@ -224,7 +229,7 @@ export function DashboardView() {
               </p>
             </div>
             <Link
-              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-nexari-700 transition hover:text-nexari-900"
               href="/usuarios"
             >
               Ver todos
@@ -234,7 +239,7 @@ export function DashboardView() {
 
           {loading ? (
             <div className="flex items-center justify-center gap-2 py-16 text-sm text-slate-500">
-              <Spinner className="h-5 w-5" />
+              <Spinner className="h-5 w-5 text-nexari-700" />
               Cargando usuarios…
             </div>
           ) : recentUsers.length === 0 ? (
@@ -248,15 +253,20 @@ export function DashboardView() {
                   className="flex flex-col gap-3 px-6 py-4 sm:flex-row sm:items-center sm:justify-between"
                   key={item.id_usuario}
                 >
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-900">
-                      {item.nombre}
-                    </p>
-                    <p className="mt-0.5 truncate text-xs text-slate-500">
-                      {item.correo}
-                    </p>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-nexari-50 text-xs font-semibold text-nexari-700">
+                      {getInitials(item.nombre)}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-slate-900">
+                        {item.nombre}
+                      </p>
+                      <p className="mt-0.5 truncate text-xs text-slate-500">
+                        {item.correo}
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 pl-12 sm:pl-0">
                     <span className="text-xs text-slate-500">
                       {formatDate(item.fecha_creacion)}
                     </span>
@@ -272,48 +282,74 @@ export function DashboardView() {
           )}
         </Card>
 
-        <Card className="p-6">
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
-              <ShieldIcon className="h-5 w-5" />
-            </span>
-            <div>
-              <h2 className="text-base font-semibold text-slate-900">
-                Estado de los usuarios
-              </h2>
-              <p className="text-xs text-slate-500">Resumen rápido</p>
+        <div className="space-y-6">
+          <Card className="p-6">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-nexari-50 text-nexari-700">
+                <ShieldIcon className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 className="text-base font-semibold text-slate-900">
+                  Estado de los usuarios
+                </h2>
+                <p className="text-xs text-slate-500">Resumen rápido</p>
+              </div>
             </div>
-          </div>
 
-          <div className="mt-6 space-y-5">
-            <SummaryBar
-              label="Usuarios activos"
-              value={metrics.active}
-              total={metrics.total}
-              color="bg-emerald-500"
-              loading={loading}
-            />
-            <SummaryBar
-              label="Usuarios inactivos"
-              value={metrics.inactive}
-              total={metrics.total}
-              color="bg-amber-500"
-              loading={loading}
-            />
-          </div>
+            <div className="mt-6 space-y-5">
+              <SummaryBar
+                label="Usuarios activos"
+                value={metrics.active}
+                total={metrics.total}
+                color="bg-nexari-600"
+                loading={loading}
+              />
+              <SummaryBar
+                label="Usuarios inactivos"
+                value={metrics.inactive}
+                total={metrics.total}
+                color="bg-slate-300"
+                loading={loading}
+              />
+            </div>
 
-          <div className="mt-7 rounded-lg bg-slate-50 p-4">
-            <p className="text-xs font-medium text-slate-500">
-              Fuente de datos
-            </p>
-            <p className="mt-1 text-sm font-semibold text-slate-800">
-              MySQL · preprivado
-            </p>
-            <p className="mt-1 text-xs leading-5 text-slate-500">
-              Los indicadores se consultan desde la tabla <code>usuarios</code>.
-            </p>
-          </div>
-        </Card>
+            <div className="mt-7 rounded-xl bg-slate-50 p-4">
+              <p className="text-xs font-medium text-slate-600">
+                Fuente de datos
+              </p>
+              <p className="mt-1 text-sm font-semibold text-slate-800">
+                MySQL · preprivado
+              </p>
+              <p className="mt-1 text-xs leading-5 text-slate-600">
+                Los indicadores se consultan desde la tabla{" "}
+                <code>usuarios</code>.
+              </p>
+            </div>
+          </Card>
+
+          <Card className="p-6">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-nexari-50 text-nexari-700">
+                <PackageIcon className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 className="text-base font-semibold text-slate-900">
+                  Gestión de productos
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Inventario y precios en quetzales
+                </p>
+              </div>
+            </div>
+            <Link
+              className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-nexari-700 transition hover:text-nexari-900"
+              href="/productos"
+            >
+              Ir a productos
+              <ChevronRightIcon className="h-4 w-4" />
+            </Link>
+          </Card>
+        </div>
       </section>
     </div>
   );

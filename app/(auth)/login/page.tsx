@@ -3,7 +3,7 @@ import { LoginForm } from "@/components/auth/login-form";
 
 export const metadata: Metadata = {
   title: "Iniciar sesión",
-  description: "Accede al panel administrativo de Product Manager.",
+  description: "Accede al panel administrativo de Nexari Lite.",
 };
 
 export default function LoginPage() {

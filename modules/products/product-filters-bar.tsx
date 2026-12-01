@@ -39,7 +39,7 @@ export function ProductFiltersBar({
           </label>
           <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
-            className="h-11 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+            className="h-11 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-nexari-700 focus:ring-2 focus:ring-nexari-700/10"
             id="product-search"
             onChange={(event) => onChange({ search: event.target.value })}
             placeholder="Buscar por nombre…"
@@ -71,7 +71,7 @@ export function ProductFiltersBar({
           className={cn(
             "text-sm font-semibold transition",
             hasFilters
-              ? "text-indigo-600 hover:text-indigo-800"
+              ? "text-nexari-700 hover:text-nexari-900"
               : "cursor-not-allowed text-slate-300",
           )}
           disabled={!hasFilters}

@@ -1,7 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { EditIcon, TrashIcon } from "@/components/ui/icons";
+import { EditIcon, PackageIcon, TrashIcon } from "@/components/ui/icons";
 import type { Product } from "@/lib/types/product";
 import { cn } from "@/lib/utils/cn";
 import { formatCurrency, formatDate, formatNumber } from "@/lib/utils/format";
@@ -16,7 +16,7 @@ interface ProductTableProps {
 }
 
 const headerClasses =
-  "px-6 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500";
+  "px-6 py-3.5 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500";
 
 export function ProductTable({
   products,
@@ -46,7 +46,7 @@ export function ProductTable({
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[920px] divide-y divide-slate-200">
-        <thead className="bg-slate-50">
+        <thead className="bg-slate-50/70">
           <tr>
             <th className={headerClasses}>Producto</th>
             <th className={cn(headerClasses, "text-right")}>Precio</th>
@@ -62,16 +62,23 @@ export function ProductTable({
 
             return (
               <tr
-                className="transition hover:bg-slate-50/70"
+                className="transition hover:bg-nexari-50/40"
                 key={product.id_producto}
               >
                 <td className="px-6 py-4">
-                  <p className="max-w-xs truncate text-sm font-semibold text-slate-900">
-                    {product.nombre}
-                  </p>
-                  <p className="mt-0.5 max-w-xs truncate text-xs text-slate-500">
-                    {product.descripcion || "Sin descripción"}
-                  </p>
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-nexari-50 text-nexari-700">
+                      <PackageIcon className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="max-w-xs truncate text-sm font-semibold text-slate-900">
+                        {product.nombre}
+                      </p>
+                      <p className="mt-0.5 max-w-xs truncate text-xs text-slate-500">
+                        {product.descripcion || "Sin descripción"}
+                      </p>
+                    </div>
+                  </div>
                 </td>
                 <td className="whitespace-nowrap px-6 py-4 text-right text-sm font-semibold text-slate-900">
                   {formatCurrency(product.precio)}
@@ -81,7 +88,7 @@ export function ProductTable({
                 </td>
                 <td className="px-6 py-4">
                   <button
-                    aria-label={`Cambiar estado de ${product.nombre}`}
+                    aria-label={`Cambiar estado de ${product.nombre} (${product.estado})`}
                     className="rounded-full transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
                     disabled={busy}
                     onClick={() => onToggleStatus(product)}
@@ -102,7 +109,7 @@ export function ProductTable({
                   <div className="flex justify-end gap-1">
                     <button
                       aria-label={`Editar ${product.nombre}`}
-                      className="rounded-lg p-2 text-slate-500 transition hover:bg-indigo-50 hover:text-indigo-700"
+                      className="rounded-lg p-2 text-slate-500 transition hover:bg-nexari-50 hover:text-nexari-800"
                       onClick={() => onEdit(product)}
                       title="Editar producto"
                       type="button"

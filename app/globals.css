@@ -5,16 +5,30 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
+@theme {
+  --color-nexari-50: #f7f4fa;
+  --color-nexari-100: #eee7f4;
+  --color-nexari-200: #ddcfe9;
+  --color-nexari-300: #c3aad8;
+  --color-nexari-400: #a482c0;
+  --color-nexari-500: #8662a6;
+  --color-nexari-600: #6b4a8a;
+  --color-nexari-700: #553a6e;
+  --color-nexari-800: #3d2554;
+  --color-nexari-900: #2f1c42;
+  --color-nexari-950: #1e112b;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: #f7f6f9;
+  color: #1e1729;
 }
 
 ::selection {
-  background-color: #c7d2fe;
-  color: #1e1b4b;
+  background-color: #ddcfe9;
+  color: #2f1c42;
 }

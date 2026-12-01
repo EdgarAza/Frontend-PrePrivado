@@ -1,8 +1,10 @@
-# Product Manager — Frontend
+# Nexari Lite — Frontend
 
 Panel administrativo construido con **Next.js 16 (App Router)**, **React 19**, **TypeScript** y **Tailwind CSS 4**.
 
 Consume la API real de `product-manager-backend` (NestJS) y la base de datos MySQL `preprivado`.
+
+La interfaz usa la identidad visual **Nexari Lite**: morado principal `#3D2554`, fondos blancos y grises muy claros, bordes discretos y sombras suaves.
 
 ## Requisitos
 

@@ -15,10 +15,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Product Manager",
-    template: "%s | Product Manager",
+    default: "Nexari Lite",
+    template: "%s | Nexari Lite",
   },
-  description: "Panel administrativo para gestión de usuarios.",
+  description:
+    "Panel administrativo Nexari Lite para la gestión de usuarios y productos.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

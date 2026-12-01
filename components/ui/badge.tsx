@@ -9,18 +9,18 @@ interface BadgeProps {
 }
 
 const toneClasses: Record<BadgeTone, string> = {
-  success: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
+  success: "bg-nexari-50 text-nexari-800 ring-nexari-700/15",
   warning: "bg-amber-50 text-amber-700 ring-amber-600/20",
   danger: "bg-red-50 text-red-700 ring-red-600/20",
-  info: "bg-blue-50 text-blue-700 ring-blue-600/20",
-  neutral: "bg-slate-100 text-slate-600 ring-slate-500/20",
+  info: "bg-nexari-50 text-nexari-700 ring-nexari-600/15",
+  neutral: "bg-slate-100 text-slate-600 ring-slate-500/15",
 };
 
 const dotClasses: Record<BadgeTone, string> = {
-  success: "bg-emerald-500",
+  success: "bg-nexari-600",
   warning: "bg-amber-500",
   danger: "bg-red-500",
-  info: "bg-blue-500",
+  info: "bg-nexari-500",
   neutral: "bg-slate-400",
 };
 

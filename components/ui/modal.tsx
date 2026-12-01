@@ -56,7 +56,7 @@ export function Modal({
     <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-6">
       <button
         aria-label="Cerrar ventana"
-        className="absolute inset-0 cursor-default bg-slate-950/60 backdrop-blur-sm"
+        className="absolute inset-0 cursor-default bg-nexari-950/40 backdrop-blur-[2px]"
         onClick={onClose}
         type="button"
       />
@@ -70,7 +70,7 @@ export function Modal({
         )}
         role="dialog"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200/80 px-6 py-5">
           <div>
             <h2 className="text-lg font-semibold text-slate-900" id={titleId}>
               {title}
@@ -83,7 +83,7 @@ export function Modal({
           </div>
           <button
             aria-label="Cerrar"
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
             onClick={onClose}
             type="button"
           >
@@ -94,7 +94,7 @@ export function Modal({
         <div className="overflow-y-auto px-6 py-5">{children}</div>
 
         {footer ? (
-          <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-3 border-t border-slate-200/80 bg-slate-50/80 px-6 py-4 sm:flex-row sm:justify-end">
             {footer}
           </div>
         ) : null}

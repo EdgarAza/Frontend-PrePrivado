@@ -3,7 +3,7 @@
 import { Badge } from "@/components/ui/badge";
 import { EditIcon, TrashIcon } from "@/components/ui/icons";
 import type { User } from "@/lib/types/user";
-import { formatDate } from "@/lib/utils/format";
+import { formatDate, getInitials } from "@/lib/utils/format";
 import { cn } from "@/lib/utils/cn";
 
 interface UserTableProps {
@@ -16,7 +16,7 @@ interface UserTableProps {
 }
 
 const headerClasses =
-  "px-6 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500";
+  "px-6 py-3.5 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500";
 
 export function UserTable({
   users,
@@ -46,7 +46,7 @@ export function UserTable({
   return (
     <div className="overflow-x-auto">
       <table className="min-w-[680px] w-full divide-y divide-slate-200">
-        <thead className="bg-slate-50">
+        <thead className="bg-slate-50/70">
           <tr>
             <th className={headerClasses}>Usuario</th>
             <th className={headerClasses}>Estado</th>
@@ -59,18 +59,28 @@ export function UserTable({
             const busy = busyUserId === user.id_usuario;
 
             return (
-              <tr className="transition hover:bg-slate-50/70" key={user.id_usuario}>
+              <tr
+                className="transition hover:bg-nexari-50/40"
+                key={user.id_usuario}
+              >
                 <td className="px-6 py-4">
-                  <p className="max-w-xs truncate text-sm font-semibold text-slate-900">
-                    {user.nombre}
-                  </p>
-                  <p className="mt-0.5 max-w-xs truncate text-xs text-slate-500">
-                    {user.correo}
-                  </p>
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-nexari-50 text-xs font-semibold text-nexari-700">
+                      {getInitials(user.nombre)}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="max-w-xs truncate text-sm font-semibold text-slate-900">
+                        {user.nombre}
+                      </p>
+                      <p className="mt-0.5 max-w-xs truncate text-xs text-slate-500">
+                        {user.correo}
+                      </p>
+                    </div>
+                  </div>
                 </td>
                 <td className="px-6 py-4">
                   <button
-                    aria-label={`Cambiar estado de ${user.nombre}`}
+                    aria-label={`Cambiar estado de ${user.nombre} (${user.estado})`}
                     className="rounded-full transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
                     disabled={busy}
                     onClick={() => onToggleStatus(user)}
@@ -91,7 +101,7 @@ export function UserTable({
                   <div className="flex justify-end gap-1">
                     <button
                       aria-label={`Editar ${user.nombre}`}
-                      className="rounded-lg p-2 text-slate-500 transition hover:bg-indigo-50 hover:text-indigo-700"
+                      className="rounded-lg p-2 text-slate-500 transition hover:bg-nexari-50 hover:text-nexari-800"
                       onClick={() => onEdit(user)}
                       title="Editar usuario"
                       type="button"
