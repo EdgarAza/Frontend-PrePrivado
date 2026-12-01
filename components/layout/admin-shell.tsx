@@ -10,19 +10,19 @@ import {
   DashboardIcon,
   LogoutIcon,
   MenuIcon,
-  PackageIcon,
+  UserIcon,
 } from "@/components/ui/icons";
-import { APP_NAME, DEMO_LABEL } from "@/lib/constants";
+import { APP_NAME } from "@/lib/constants";
 import { cn } from "@/lib/utils/cn";
 import { getInitials } from "@/lib/utils/format";
 
 const navigation = [
   { href: "/dashboard", label: "Panel", icon: DashboardIcon },
-  { href: "/productos", label: "Productos", icon: PackageIcon },
+  { href: "/usuarios", label: "Usuarios", icon: UserIcon },
 ];
 
 function getPageTitle(pathname: string): string {
-  if (pathname.startsWith("/productos")) return "Productos";
+  if (pathname.startsWith("/usuarios")) return "Usuarios";
   return "Panel general";
 }
 
@@ -152,10 +152,6 @@ export function AdminShell({ children }: { children: ReactNode }) {
               {APP_NAME} / {pageTitle}
             </p>
           </div>
-
-          <span className="hidden rounded-full bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/20 sm:inline-flex">
-            {DEMO_LABEL}
-          </span>
 
           <span
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white"

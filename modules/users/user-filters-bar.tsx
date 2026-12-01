@@ -1,56 +1,50 @@
 "use client";
 
-import { Select } from "@/components/ui/select";
 import { SearchIcon } from "@/components/ui/icons";
-import { PRODUCT_STATUSES } from "@/lib/types/product";
-import type { ProductFilters } from "@/lib/types/product";
+import { Select } from "@/components/ui/select";
+import { USER_STATUSES, type UserStatus } from "@/lib/types/user";
 import { cn } from "@/lib/utils/cn";
 
-interface ProductFiltersBarProps {
-  filters: Required<ProductFilters>;
+interface UserFiltersBarProps {
+  search: string;
+  estado: UserStatus | "TODOS";
   resultCount: number;
-  onChange: (changes: Partial<Required<ProductFilters>>) => void;
+  onChange: (changes: {
+    search?: string;
+    estado?: UserStatus | "TODOS";
+  }) => void;
   onClear: () => void;
 }
 
 const statusOptions = [
   { value: "TODOS", label: "Todos los estados" },
-  ...PRODUCT_STATUSES.map((status) => ({ value: status, label: status })),
+  ...USER_STATUSES.map((status) => ({ value: status, label: status })),
 ];
 
-const stockOptions = [
-  { value: "TODOS", label: "Todo el stock" },
-  { value: "DISPONIBLE", label: "Disponible" },
-  { value: "BAJO", label: "Stock bajo" },
-  { value: "AGOTADO", label: "Agotado" },
-];
-
-export function ProductFiltersBar({
-  filters,
+export function UserFiltersBar({
+  search,
+  estado,
   resultCount,
   onChange,
   onClear,
-}: ProductFiltersBarProps) {
-  const hasFilters =
-    Boolean(filters.search) ||
-    filters.estado !== "TODOS" ||
-    filters.stock !== "TODOS";
+}: UserFiltersBarProps) {
+  const hasFilters = Boolean(search) || estado !== "TODOS";
 
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-      <div className="grid gap-3 sm:grid-cols-2 lg:flex lg:flex-1">
-        <div className="relative sm:col-span-2 lg:w-72">
-          <label className="sr-only" htmlFor="product-search">
-            Buscar productos
+      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_13rem] lg:flex lg:flex-1">
+        <div className="relative">
+          <label className="sr-only" htmlFor="user-search">
+            Buscar usuarios
           </label>
           <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             className="h-11 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
-            id="product-search"
+            id="user-search"
             onChange={(event) => onChange({ search: event.target.value })}
-            placeholder="Buscar por nombre o descripción…"
+            placeholder="Buscar por nombre o correo…"
             type="search"
-            value={filters.search}
+            value={search}
           />
         </div>
 
@@ -59,24 +53,11 @@ export function ProductFiltersBar({
             label="Estado"
             onChange={(event) =>
               onChange({
-                estado: event.target.value as Required<ProductFilters>["estado"],
+                estado: event.target.value as UserStatus | "TODOS",
               })
             }
             options={statusOptions}
-            value={filters.estado}
-          />
-        </div>
-
-        <div className="lg:w-52">
-          <Select
-            label="Stock"
-            onChange={(event) =>
-              onChange({
-                stock: event.target.value as Required<ProductFilters>["stock"],
-              })
-            }
-            options={stockOptions}
-            value={filters.stock}
+            value={estado}
           />
         </div>
       </div>

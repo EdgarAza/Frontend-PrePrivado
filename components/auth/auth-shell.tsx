@@ -1,23 +1,23 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { APP_NAME, DEMO_LABEL } from "@/lib/constants";
-import { BoxesIcon, ShieldIcon, TrendingUpIcon } from "@/components/ui/icons";
+import { APP_NAME } from "@/lib/constants";
+import { ShieldIcon, TrendingUpIcon, UserIcon } from "@/components/ui/icons";
 
 const highlights = [
   {
-    icon: BoxesIcon,
-    title: "Inventario centralizado",
-    description: "Controla precios, stock y estados desde un solo lugar.",
-  },
-  {
-    icon: TrendingUpIcon,
-    title: "Indicadores claros",
-    description: "Visualiza el valor del inventario y los productos críticos.",
+    icon: UserIcon,
+    title: "Usuarios centralizados",
+    description: "Administra nombres, correos y estados desde un solo panel.",
   },
   {
     icon: ShieldIcon,
-    title: "Listo para tu API",
-    description: "La capa de servicios está preparada para el backend NestJS.",
+    title: "Acceso conectado",
+    description: "El inicio de sesión valida las credenciales contra MySQL.",
+  },
+  {
+    icon: TrendingUpIcon,
+    title: "Gestión simple",
+    description: "Crea, edita, activa o desactiva usuarios sin roles ni permisos.",
   },
 ];
 
@@ -37,7 +37,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
 
           <div className="relative flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15">
-              <BoxesIcon className="h-6 w-6 text-indigo-300" />
+              <UserIcon className="h-6 w-6 text-indigo-300" />
             </span>
             <span className="text-lg font-semibold tracking-tight">
               {APP_NAME}
@@ -45,15 +45,11 @@ export function AuthShell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="relative max-w-lg">
-            <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-indigo-200 ring-1 ring-white/15">
-              {DEMO_LABEL}
-            </span>
-            <h1 className="mt-6 text-4xl font-semibold leading-tight tracking-tight">
-              Administra tus productos con claridad y rapidez.
+            <h1 className="text-4xl font-semibold leading-tight tracking-tight">
+              Administra los usuarios de tu sistema con claridad y rapidez.
             </h1>
             <p className="mt-4 text-base leading-7 text-slate-300">
-              Un panel administrativo responsive, preparado para conectarse a tu
-              API NestJS cuando esté lista.
+              Un panel conectado a tu API NestJS y a la base de datos MySQL.
             </p>
 
             <div className="mt-10 space-y-5">
@@ -72,22 +68,19 @@ export function AuthShell({ children }: { children: ReactNode }) {
           </div>
 
           <p className="relative text-xs text-slate-500">
-            Los datos mostrados en esta etapa son de demostración.
+            La información se obtiene desde la base de datos preprivado.
           </p>
         </section>
 
         <section className="flex items-center justify-center bg-white px-6 py-10 sm:px-10">
           <div className="w-full max-w-md">
-            <div className="mb-8 flex items-center justify-between lg:hidden">
+            <div className="mb-8 flex items-center gap-2 lg:hidden">
               <Link className="flex items-center gap-2" href="/login">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-white">
-                  <BoxesIcon className="h-5 w-5" />
+                  <UserIcon className="h-5 w-5" />
                 </span>
                 <span className="font-semibold text-slate-900">{APP_NAME}</span>
               </Link>
-              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">
-                {DEMO_LABEL}
-              </span>
             </div>
             {children}
           </div>

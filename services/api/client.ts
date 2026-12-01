@@ -2,13 +2,6 @@ import type { ApiRequestOptions, QueryValue } from "@/lib/types/api";
 import { API_BASE_URL } from "./config";
 import { ApiError } from "./errors";
 
-let authToken: string | null = null;
-
-/** El token se guarda solo en memoria; nunca se escribe en almacenamiento web. */
-export function setAuthToken(token: string | null): void {
-  authToken = token;
-}
-
 function buildQuery(query?: Record<string, QueryValue>): string {
   if (!query) return "";
 
@@ -53,21 +46,10 @@ export async function apiRequest<TResponse>(
   path: string,
   options: ApiRequestOptions = {},
 ): Promise<TResponse> {
-  if (!API_BASE_URL) {
-    throw new ApiError(
-      "NEXT_PUBLIC_API_URL no está configurada. Usa los mocks o define la URL del backend.",
-      0,
-    );
-  }
-
   const headers = new Headers({ Accept: "application/json" });
 
   if (options.body !== undefined) {
     headers.set("Content-Type", "application/json");
-  }
-
-  if (authToken) {
-    headers.set("Authorization", `Bearer ${authToken}`);
   }
 
   const response = await fetch(

@@ -20,7 +20,7 @@ export function EmptyState({ title, description, action }: EmptyStateProps) {
           strokeWidth={1.8}
           viewBox="0 0 24 24"
         >
-          <path d="M4 7h16v13H4zM4 7l2-4h12l2 4M9 11h6" />
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
         </svg>
       </div>
       <h3 className="text-sm font-semibold text-slate-900">{title}</h3>

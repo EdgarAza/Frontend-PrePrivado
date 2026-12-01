@@ -1,25 +1,16 @@
-import { CURRENCY, LOCALE } from "@/lib/constants";
-
-const currencyFormatter = new Intl.NumberFormat(LOCALE, {
-  style: "currency",
-  currency: CURRENCY,
-  minimumFractionDigits: 2,
-});
+import { LOCALE } from "@/lib/constants";
 
 const dateFormatter = new Intl.DateTimeFormat(LOCALE, { dateStyle: "medium" });
 
 const numberFormatter = new Intl.NumberFormat(LOCALE);
 
-export function formatCurrency(value: number): string {
-  return Number.isFinite(value) ? currencyFormatter.format(value) : "—";
-}
-
 export function formatNumber(value: number): string {
   return Number.isFinite(value) ? numberFormatter.format(value) : "—";
 }
 
+/** Acepta el formato de MySQL `YYYY-MM-DD HH:mm:ss` en todos los navegadores. */
 export function formatDate(value: string): string {
-  const date = new Date(value);
+  const date = new Date(value.replace(" ", "T"));
   return Number.isNaN(date.getTime()) ? "—" : dateFormatter.format(date);
 }
 

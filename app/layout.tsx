@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     default: "Product Manager",
     template: "%s | Product Manager",
   },
-  description: "Panel administrativo para gestión de productos.",
+  description: "Panel administrativo para gestión de usuarios.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

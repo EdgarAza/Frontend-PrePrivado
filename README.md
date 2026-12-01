@@ -2,39 +2,60 @@
 
 Panel administrativo construido con **Next.js 16 (App Router)**, **React 19**, **TypeScript** y **Tailwind CSS 4**.
 
-## Estado actual
+Consume la API real de `product-manager-backend` (NestJS) y la base de datos MySQL `preprivado`.
 
-La aplicación funciona con **datos temporales de demostración** aislados en `services/*/mock-*.service.ts`. No se conecta a MySQL ni inventa endpoints del backend.
+## Requisitos
 
-Cuando el backend NestJS exponga su API:
+1. MySQL en `localhost:3306` con la base `preprivado` y la tabla `usuarios`.
+2. Backend NestJS ejecutándose en `http://localhost:3001`.
+3. Frontend en `http://localhost:3000`.
 
-1. Copia `.env.example` a `.env.local`.
-2. Define `NEXT_PUBLIC_API_URL` con la URL base real.
-3. Completa el mapa de rutas en `services/api/endpoints.ts`.
-4. La selección de servicios en `services/index.ts` cambiará automáticamente a las implementaciones `backend-*.service.ts`.
+## Inicio
 
-> Si `NEXT_PUBLIC_API_URL` está vacía, se usa el modo demostración.
+```bash
+# Terminal 1: backend
+cd product-manager-backend
+npm run start:dev
+
+# Terminal 2: frontend
+cd product-manager-frontend
+npm run dev
+```
+
+El frontend usa `http://localhost:3001` por defecto. Para cambiarlo, copia `.env.example` a `.env.local` y ajusta `NEXT_PUBLIC_API_URL`.
 
 ## Scripts
 
 ```bash
-npm run dev     # servidor de desarrollo
-npm run build   # compilación de producción
-npm run lint    # ESLint
-npx tsc --noEmit # verificación de tipos
+npm run dev       # servidor de desarrollo
+npm run build     # compilación de producción
+npm run lint      # ESLint
+npx tsc --noEmit  # verificación de tipos
 ```
-
-Abre [http://localhost:3000](http://localhost:3000). Si el backend también usa el puerto 3000, ejecútalo en otro puerto o configura `NEXT_PUBLIC_API_URL` con el puerto correspondiente.
 
 ## Rutas
 
-| Ruta         | Descripción                                  |
-| ------------ | -------------------------------------------- |
-| `/`          | Redirige a `/login`                          |
-| `/login`     | Inicio de sesión con validación              |
-| `/register`  | Registro con confirmación de contraseña      |
-| `/dashboard` | Indicadores del catálogo                     |
-| `/productos` | Búsqueda, filtros y CRUD visual de productos |
+| Ruta         | Descripción                                      |
+| ------------ | ------------------------------------------------ |
+| `/`          | Redirige a `/login`                              |
+| `/login`     | Inicio de sesión contra MySQL                    |
+| `/dashboard` | Indicadores de usuarios                          |
+| `/usuarios`  | Listado y CRUD visual de usuarios                |
+
+No existe registro público: los usuarios se crean desde el panel o con la consulta SQL inicial del backend.
+
+## Endpoints consumidos
+
+| Operación            | Método y ruta                     |
+| -------------------- | --------------------------------- |
+| Iniciar sesión       | `POST /auth/login`                |
+| Listar usuarios      | `GET /usuarios`                   |
+| Crear usuario        | `POST /usuarios`                  |
+| Editar usuario       | `PATCH /usuarios/:id`             |
+| Cambiar estado       | `PATCH /usuarios/:id/estado`      |
+| Eliminar usuario     | `DELETE /usuarios/:id`            |
+
+Las rutas están centralizadas en `services/api/endpoints.ts`; las peticiones pasan por `services/api/client.ts`.
 
 ## Estructura
 
@@ -45,22 +66,22 @@ lib/types/                 Contratos de dominio
 lib/validation/            Validaciones de formularios
 lib/utils/                 Formato, errores y utilidades
 modules/dashboard/         Vista del panel
-modules/products/          Listado, filtros, tabla y formularios
+modules/users/             Listado, filtros, tabla y formularios de usuarios
 services/api/              Cliente HTTP centralizado, configuración y errores
-services/auth/             Servicios reales y mock de autenticación
-services/products/         Servicios reales y mock de productos
+services/auth/             Inicio de sesión contra NestJS
+services/users/            Operaciones HTTP de usuarios
 ```
 
 ## Seguridad y sesión
 
-- El token se mantiene **solo en memoria** (`services/api/client.ts`).
-- No se usa `localStorage` ni `sessionStorage`.
-- No se guardan contraseñas ni claves en el frontend.
-- El cliente HTTP centralizado es el único punto que construye peticiones.
+- La sesión se mantiene **solo en memoria**; no se usa `localStorage` ni `sessionStorage`.
+- No se almacenan contraseñas ni hashes en el frontend.
+- El listado y las respuestas del backend nunca incluyen la contraseña.
+- El backend aplica `scrypt` con sal antes de guardar una contraseña.
+- No se implementan roles, permisos por roles ni JWT.
 
 ## Notas
 
-- Las validaciones y estados de carga/error están implementados en todas las pantallas.
-- Las notificaciones usan el proveedor de toast en `components/providers/toast-provider.tsx`.
+- Las notificaciones usan `components/providers/toast-provider.tsx`.
+- Las rutas con datos en cliente declaran `instant = false` para la validación de Cache Components.
 - Next.js 16 no ejecuta ESLint durante `next build`; verifica `npm run lint` por separado.
-- Las rutas de sesión y datos en cliente declaran `instant = false` para omitir la validación de navegación instantánea de Cache Components.

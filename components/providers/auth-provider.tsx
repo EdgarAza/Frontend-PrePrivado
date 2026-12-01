@@ -9,8 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import { useRouter } from "next/navigation";
-import type { LoginInput, RegisterInput, User } from "@/lib/types/auth";
-import { setAuthToken } from "@/services/api/client";
+import type { LoginInput } from "@/lib/types/auth";
+import type { User } from "@/lib/types/user";
 import { authService } from "@/services";
 
 type AuthStatus = "authenticated" | "unauthenticated";
@@ -19,7 +19,6 @@ interface AuthContextValue {
   user: User | null;
   status: AuthStatus;
   login: (input: LoginInput) => Promise<void>;
-  register: (input: RegisterInput) => Promise<void>;
   logout: () => void;
 }
 
@@ -31,26 +30,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(
     async (input: LoginInput) => {
-      const session = await authService.login(input);
-      setAuthToken(session.accessToken);
-      setUser(session.user);
-      router.replace("/dashboard");
-    },
-    [router],
-  );
-
-  const register = useCallback(
-    async (input: RegisterInput) => {
-      const session = await authService.register(input);
-      setAuthToken(session.accessToken);
-      setUser(session.user);
+      const authenticatedUser = await authService.login(input);
+      setUser(authenticatedUser);
       router.replace("/dashboard");
     },
     [router],
   );
 
   const logout = useCallback(() => {
-    setAuthToken(null);
     setUser(null);
     router.replace("/login");
   }, [router]);
@@ -60,10 +47,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       status: user ? "authenticated" : "unauthenticated",
       login,
-      register,
       logout,
     }),
-    [login, logout, register, user],
+    [login, logout, user],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

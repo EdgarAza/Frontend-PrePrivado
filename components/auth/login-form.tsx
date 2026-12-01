@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/components/providers/auth-provider";
@@ -56,7 +55,7 @@ export function LoginForm() {
         Inicia sesión en {APP_NAME}
       </h2>
       <p className="mt-2 text-sm leading-6 text-slate-500">
-        Ingresa tus credenciales para administrar el catálogo de productos.
+        Ingresa tus credenciales para administrar los usuarios del sistema.
       </p>
 
       <form className="mt-8 space-y-5" noValidate onSubmit={handleSubmit}>
@@ -90,24 +89,6 @@ export function LoginForm() {
           {submitting ? "Ingresando…" : "Ingresar al panel"}
         </Button>
       </form>
-
-      <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-5 text-slate-600">
-        <p className="font-semibold text-slate-800">Modo demostración</p>
-        <p className="mt-1">
-          Usa cualquier correo y contraseña válidos. No se guardan credenciales
-          en el navegador.
-        </p>
-      </div>
-
-      <p className="mt-6 text-center text-sm text-slate-500">
-        ¿No tienes una cuenta?{" "}
-        <Link
-          className="font-semibold text-slate-900 underline-offset-4 hover:underline"
-          href="/register"
-        >
-          Crear cuenta
-        </Link>
-      </p>
     </div>
   );
 }
