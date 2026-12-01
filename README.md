@@ -6,7 +6,7 @@ Consume la API real de `product-manager-backend` (NestJS) y la base de datos MyS
 
 ## Requisitos
 
-1. MySQL en `localhost:3306` con la base `preprivado` y la tabla `usuarios`.
+1. MySQL en `localhost:3306` con la base `preprivado` y las tablas `usuarios` y `productos`.
 2. Backend NestJS ejecutándose en `http://localhost:3001`.
 3. Frontend en `http://localhost:3000`.
 
@@ -40,9 +40,12 @@ npx tsc --noEmit  # verificación de tipos
 | `/`          | Redirige a `/login`                              |
 | `/login`     | Inicio de sesión contra MySQL                    |
 | `/dashboard` | Indicadores de usuarios                          |
+| `/productos` | Listado y CRUD visual de productos               |
 | `/usuarios`  | Listado y CRUD visual de usuarios                |
 
 No existe registro público: los usuarios se crean desde el panel o con la consulta SQL inicial del backend.
+
+Los precios se muestran en quetzales guatemaltecos con el formato `Q 1,250.00` (moneda `GTQ`) y las fechas en formato `dd/MM/yyyy`.
 
 ## Endpoints consumidos
 
@@ -54,6 +57,12 @@ No existe registro público: los usuarios se crean desde el panel o con la consu
 | Editar usuario       | `PATCH /usuarios/:id`             |
 | Cambiar estado       | `PATCH /usuarios/:id/estado`      |
 | Eliminar usuario     | `DELETE /usuarios/:id`            |
+| Listar productos     | `GET /productos`                  |
+| Consultar producto   | `GET /productos/:id`              |
+| Crear producto       | `POST /productos`                 |
+| Editar producto      | `PATCH /productos/:id`            |
+| Cambiar estado       | `PATCH /productos/:id/estado`     |
+| Eliminar producto    | `DELETE /productos/:id`           |
 
 Las rutas están centralizadas en `services/api/endpoints.ts`; las peticiones pasan por `services/api/client.ts`.
 
@@ -66,9 +75,11 @@ lib/types/                 Contratos de dominio
 lib/validation/            Validaciones de formularios
 lib/utils/                 Formato, errores y utilidades
 modules/dashboard/         Vista del panel
+modules/products/          Listado, filtros, tabla y formularios de productos
 modules/users/             Listado, filtros, tabla y formularios de usuarios
 services/api/              Cliente HTTP centralizado, configuración y errores
 services/auth/             Inicio de sesión contra NestJS
+services/products/         Operaciones HTTP de productos
 services/users/            Operaciones HTTP de usuarios
 ```
 

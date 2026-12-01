@@ -37,7 +37,7 @@ export function Textarea({
         aria-describedby={describedBy}
         aria-invalid={error ? true : undefined}
         className={cn(
-          "min-h-24 w-full resize-y rounded-lg border bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition",
+          "w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition",
           "placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10",
           error
             ? "border-red-400 focus:border-red-500 focus:ring-red-500/10"
